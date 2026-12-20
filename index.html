@@ -95,6 +95,8 @@
 <p>Present source material, alternative explanations and validation status for analyst review.</p>
 </article>
 </div>
+<h3>Primary telemetry sources</h3>
+<p>Windows and Linux endpoints are both in the planned core experimental scope, alongside network telemetry. Windows Security, System, Application and configured PowerShell logs will be collected with Fluent Bit’s <a href="https://docs.fluentbit.io/manual/data-pipeline/inputs/windows-event-log-winevtlog">winevtlog input</a>. <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Microsoft Sysmon</a> provides supplementary process, network and file-event detail when configured. Windows is a proprietary research target; the research platform itself remains open-source-oriented. Preserve native EVTX exports separately from normalised events, record source channel, event ID, computer, record ID and UTC timestamps, and correlate these records with Linux and network observations. Collection permissions, export integrity and coverage must be verified in the laboratory.</p>
 <h3>Preliminary research questions</h3>
 <dl>
 <dt>RQ1</dt>
@@ -129,12 +131,15 @@
 <path d="M0 0L7 3L0 6Z" fill="#64748b"/>
 </marker>
 </defs>
-<rect x="20" y="30" width="185" height="65" rx="8" fill="#edf4fa" stroke="#b9c9d0"/>
-<text class="nt" x="112.5" y="56" text-anchor="middle">Endpoint telemetry</text>
-<text class="ns" x="112.5" y="75" text-anchor="middle">Linux / optional Windows</text>
-<rect x="20" y="145" width="185" height="65" rx="8" fill="#edf4fa" stroke="#b9c9d0"/>
-<text class="nt" x="112.5" y="171" text-anchor="middle">Network sensors</text>
-<text class="ns" x="112.5" y="190" text-anchor="middle">Zeek / Suricata</text>
+<rect x="20" y="12" width="185" height="56" rx="8" fill="#edf4fa" stroke="#b9c9d0"/>
+<text class="nt" x="112.5" y="34" text-anchor="middle">Windows endpoints</text>
+<text class="ns" x="112.5" y="53" text-anchor="middle">Event Log / Sysmon</text>
+<rect x="20" y="87" width="185" height="56" rx="8" fill="#edf4fa" stroke="#b9c9d0"/>
+<text class="nt" x="112.5" y="109" text-anchor="middle">Linux endpoints</text>
+<text class="ns" x="112.5" y="128" text-anchor="middle">auditd / journald</text>
+<rect x="20" y="162" width="185" height="56" rx="8" fill="#edf4fa" stroke="#b9c9d0"/>
+<text class="nt" x="112.5" y="184" text-anchor="middle">Network sensors</text>
+<text class="ns" x="112.5" y="203" text-anchor="middle">Zeek / Suricata</text>
 <rect x="280" y="86" width="190" height="65" rx="8" fill="#edf4fa" stroke="#b9c9d0"/>
 <text class="nt" x="375" y="112" text-anchor="middle">Fluent Bit</text>
 <text class="ns" x="375" y="131" text-anchor="middle">Agents and collector</text>
@@ -165,10 +170,9 @@
 <rect x="20" y="455" width="185" height="65" rx="8" fill="#e8f4ec" stroke="#b9c9d0"/>
 <text class="nt" x="112.5" y="481" text-anchor="middle">Ground truth</text>
 <text class="ns" x="112.5" y="500" text-anchor="middle">Independent scenario labels</text>
-<path d="M205 62H242V108H280" stroke="#285e9a" stroke-width="2" fill="none"  marker-end="url(#b)"/>
-<text class="el" x="237" y="55" text-anchor="middle">Logs</text>
-<path d="M205 177H242V128H280" stroke="#285e9a" stroke-width="2" fill="none"  marker-end="url(#b)"/>
-<text class="el" x="237" y="198" text-anchor="middle">Events</text>
+<path d="M205 40H230V100H280" stroke="#285e9a" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M205 115H280" stroke="#285e9a" stroke-width="2" fill="none" marker-end="url(#b)"/>
+<path d="M205 190H230V136H280" stroke="#285e9a" stroke-width="2" fill="none" marker-end="url(#b)"/>
 <path d="M470 105H512V52H555" stroke="#28794f" stroke-width="2" fill="none"  marker-end="url(#g)"/>
 <text class="el" x="498" y="44" text-anchor="middle">Raw records</text>
 <path d="M470 135H512V187H555" stroke="#285e9a" stroke-width="2" fill="none"  marker-end="url(#b)"/>
@@ -263,8 +267,8 @@
 </tr>
 <tr>
 <td>Collection</td>
-<td>Fluent Bit · auditd · journald</td>
-<td>Endpoint event collection</td>
+<td>Fluent Bit · winevtlog · auditd · journald</td>
+<td>Windows and Linux endpoint event collection</td>
 </tr>
 <tr>
 <td>Network</td>
@@ -297,9 +301,9 @@
 <td>Portable reproducible experiments</td>
 </tr>
 <tr>
-<td>Optional targets</td>
-<td>Windows Event Log · Sysmon</td>
-<td>Proprietary telemetry sources</td>
+<td>Windows telemetry</td>
+<td>Windows Event Log · Sysmon (supplementary)</td>
+<td>Windows security, system and application events; process and network context</td>
 </tr>
 </tbody>
 </table>
@@ -413,7 +417,7 @@
 <article>
 <small>Phase 2</small>
 <h3>Minimum viable platform</h3>
-<p>Deploy collection, evidence storage, search and local inference. Verify provenance using synthetic data.</p>
+<p>Deploy Windows and Linux agents, network collection, evidence storage, search and local inference. Verify provenance using synthetic data.</p>
 </article>
 <article>
 <small>Phase 3</small>
