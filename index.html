@@ -13,7 +13,7 @@
 <div class="nav">
 <a class="brand" href="#top">TRUFAIR</a>
 <nav aria-label="Main navigation">
-<a href="#research">Research</a>
+<a href="#research">Research</a><a href="#related">Related work</a><a href="#aimeat">AIMEAT</a><a href="v0.1/">v0.1 archive</a>
 <a href="#architecture">Architecture</a>
 <a href="#technology">Technology</a>
 <a href="#evaluation">Evaluation</a>
@@ -25,13 +25,13 @@
 <main id="top">
 <div class="hero">
 <div>
-<div class="eyebrow">Doctoral research concept · v0.1</div>
+<div class="eyebrow">Doctoral research concept · v0.2</div>
 <h1>TRUFAIR</h1>
 <p class="lead">
 <b>Trustworthy Forensic AI and Reliability</b>
 </p>
-<p>Evidence-grounded research into large language models, security event reconstruction and independently verifiable digital forensic findings.</p>
-<div class="meta">Matti Saarelma · 19 December 2026 · Preliminary concept</div>
+<p>A proposed experimental platform for the doctoral research project “Trustworthy AI-Assisted Digital Forensics: Evidence-Grounded Validation, Reliability, and Human Decision-Making”.</p>
+<div class="meta">Matti Saarelma · 20 December 2026 · Preliminary concept</div>
 <a class="btn" href="#architecture">Explore the architecture</a>
 </div>
 <div class="herofigure">
@@ -77,7 +77,7 @@
 </div>
 </div>
 </div>
-<section id="research">
+<section id="research"><div class="eyebrow">Version history</div><p><b>v0.2 · 20 December 2026</b> — research-first revision. <a href="v0.1/">Original v0.1 · 19 December 2026</a>.</p>
 <div class="eyebrow">Research concept</div>
 <h2>From security logs to defensible conclusions</h2>
 <p class="intro">TRUFAIR is a proposed experimental research platform rather than a production SIEM or a general-purpose chatbot. It investigates whether LLM-assisted forensic analysis becomes more reliable when generated claims are linked to original records and evaluated independently.</p>
@@ -97,21 +97,9 @@
 </div>
 <h3>Primary telemetry sources</h3>
 <p>Windows and Linux endpoints are both in the planned core experimental scope, alongside network telemetry. Windows Security, System, Application and configured PowerShell logs will be collected with Fluent Bit’s <a href="https://docs.fluentbit.io/manual/data-pipeline/inputs/windows-event-log-winevtlog">winevtlog input</a>. <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/sysmon">Microsoft Sysmon</a> provides supplementary process, network and file-event detail when configured. Windows is a proprietary research target; the research platform itself remains open-source-oriented. Preserve native EVTX exports separately from normalised events, record source channel, event ID, computer, record ID and UTC timestamps, and correlate these records with Linux and network observations. Collection permissions, export integrity and coverage must be verified in the laboratory.</p>
-<h3>Preliminary research questions</h3>
-<dl>
-<dt>RQ1</dt>
-<dd>How accurately can LLMs reconstruct security incidents from heterogeneous log data?</dd>
-<dt>RQ2</dt>
-<dd>To what extent does evidence-grounded validation improve reliability relative to unvalidated LLM analysis?</dd>
-<dt>RQ3</dt>
-<dd>How resilient is the workflow to misleading, incomplete or manipulated log data?</dd>
-<dt>RQ4</dt>
-<dd>How does validated AI assistance affect analyst accuracy, review time and automation bias?</dd>
-<dt>RQ5</dt>
-<dd>How can findings be made traceable, independently verifiable and reproducible?</dd>
-</dl>
+<h3>Doctoral research questions — working summary</h3><dl><dt>RQ1</dt><dd>Under what conditions does AI-assisted forensic analysis improve accuracy, completeness and efficiency over conventional workflows?</dd><dt>RQ2</dt><dd>What failure modes arise, including adversarial evidence, and how effective is evidence-grounded validation?</dd><dt>RQ3</dt><dd>How does AI assistance affect analyst decisions, appropriate reliance, explainability, reproducibility and forensic defensibility?</dd></dl><h3>Candidate research gap</h3><p>When does validation produce false assurance because evidence, models or processing pipelines share hidden dependencies? Can dependency-aware checks reduce false acceptance without excessive abstention? These are candidate gaps, not established novelty.</p><h3>Working hypotheses</h3><dl><dt>H1</dt><dd>Grounding reduces unsupported or incorrectly attributed claims.</dd><dt>H2</dt><dd>Grounding reduces time on suitable tasks while maintaining comparable accuracy.</dd><dt>H3</dt><dd>Evidence links and verification cues improve confidence calibration and reduce acceptance of erroneous suggestions.</dd><dt>H4*</dt><dd>Unrecognised source dependencies increase false validation.</dd><dt>H5*</dt><dd>A validation label increases acceptance of an otherwise identical erroneous claim.</dd><dt>H6*</dt><dd>Dependency-aware checks reduce false acceptance without disproportionate coverage loss.</dd></dl><p>* Candidate extensions, subject to literature review and supervisor discussion.</p><p>Beyond telemetry, future experiments may include disk images, registry artefacts, timelines, memory evidence and public forensic corpora such as <a href="https://cfreds.nist.gov/">NIST CFReDS</a>.</p>
 </section>
-<section id="architecture">
+<section id="related"><div class="eyebrow">Related work · preliminary reading list</div><h2>Positioning the research</h2><p>Existing work already addresses evidence grounding, source dependence and human reliance. A systematic mapping study must establish what remains unresolved.</p><table><thead><tr><th>Reference</th><th>Relevance</th></tr></thead><tbody><tr><td><a href="https://doi.org/10.3390/app16188925">EviGuard (2026)</a></td><td>Candidate comparator for machine-verifiable evidence grounding in incident reasoning.</td></tr><tr><td><a href="https://doi.org/10.1016/j.fsidi.2025.301982">Studiawan et al. (2025)</a></td><td>Forensic timeline analysis evaluation.</td></tr><tr><td><a href="https://doi.org/10.14778/1687627.1687690">Dong et al. (2009), Integrating conflicting data: the role of source dependence</a></td><td>Shared information origins and source dependence.</td></tr><tr><td><a href="https://doi.org/10.1145/3449287">Buçinca et al. (2021), To Trust or to Think</a></td><td>Human overreliance on AI.</td></tr><tr><td><a href="https://doi.org/10.1016/j.diin.2019.03.011">Sunde and Dror (2019)</a></td><td>Cognitive and human factors in digital forensics.</td></tr><tr><td><a href="https://www.w3.org/TR/prov-dm/">W3C PROV-DM (2013)</a></td><td>Provenance modelling standard, not a research paper.</td></tr><tr><td><a href="https://arxiv.org/abs/2305.14325">Du et al., Improving Factuality and Reasoning in Language Models through Multiagent Debate</a></td><td>Multiagent reasoning; linked preprint.</td></tr></tbody></table><p>Reading list is provisional; bibliographic details, methods and overlap require full-text verification before scholarly citation.</p></section><section id="architecture"><div class="callout"><h3>Who validates the validator?</h3><p>Integrity is not truth. Record provenance, shared parsers, model versions, transformations and unknown dependencies. Compare independent observations, test validator failure against withheld ground truth, and distinguish unsupported, contradicted and indeterminate claims.</p><div class="flow"><div><b>One erroneous source</b>Shared origin</div><span>→</span><div><b>Five derived records</b>Apparent diversity</div><span>→</span><div><b>Five agents agree</b>Correlated errors</div><span>→</span><div><b>False assurance</b>Incorrect acceptance</div></div><p>Candidate countermeasure: provenance graph, shared-ancestor checks, independent observations and explicit uncertainty. Independence cannot be inferred merely from distinct source identifiers.</p></div>
 <div class="eyebrow">Logical architecture</div>
 <h2>Directional data flows</h2>
 <p class="intro">Arrows indicate the direction of information transfer. Requests and responses are shown separately; evidence preservation and retrieval require independent implementation.</p>
@@ -388,9 +376,9 @@
 </tr>
 </tbody>
 </table>
-<p>Human participant studies require appropriate research ethics and data protection review before recruitment. Scientific novelty remains subject to a systematic literature review.</p>
+<h3>Component-level experiments</h3><p>Compare manual and deterministic baselines, plain LLMs, structured claims, graph retrieval, deterministic and LLM validators, and dependency-aware validation. Use matched models, evidence and prompts where feasible; ablate components and compare against an EviGuard-like baseline if reproducible. Vary source dependence, missing evidence and controlled manipulation. Measure false acceptance, coverage, abstention, risk–coverage tradeoffs, severity and review workload. In human experiments randomise validation cues independently of claim correctness; measure confidence calibration and acceptance of wrong claims. Keep ground truth inaccessible to the analysis pipeline.</p><p>Human participant studies require appropriate research ethics and data protection review before recruitment. Scientific novelty remains subject to a systematic literature review.</p>
 </section>
-<section id="infrastructure">
+<section id="aimeat"><div class="eyebrow">Optional research environment</div><h2>AIMEAT</h2><p><a href="https://aimeat.io/">AIMEAT — official website</a> is a candidate environment for extending forensic provenance research to agent interactions, application records, memories, MCP/API calls and human decisions. Study whether apparently independent agents rely on the same underlying evidence or reasoning. Compare provenance-aware validation against ordinary agent consensus.</p><p>Integration, technical capabilities, access, licensing, data protection and collaboration terms remain to be verified. No formal partnership is claimed; the doctoral research does not depend on AIMEAT.</p></section><section id="infrastructure">
 <div class="eyebrow">Open infrastructure decision</div>
 <h2>Where should TRUFAIR run?</h2>
 <p class="intro">The preferred approach is a single, self-contained environment hosting collection, evidence storage, search, local inference, validation, visualisation and experimental evaluation. No organisation has been selected.</p>
@@ -408,36 +396,14 @@
 <section id="roadmap">
 <div class="eyebrow">Preliminary roadmap</div>
 <h2>From concept to reproducible experiments</h2>
-<div class="road">
-<article>
-<small>Phase 1</small>
-<h3>Feasibility</h3>
-<p>Agree hosting, ownership, access, scope and licences. Complete the literature review.</p>
-</article>
-<article>
-<small>Phase 2</small>
-<h3>Minimum viable platform</h3>
-<p>Deploy Windows and Linux agents, network collection, evidence storage, search and local inference. Verify provenance using synthetic data.</p>
-</article>
-<article>
-<small>Phase 3</small>
-<h3>Validation and benchmarking</h3>
-<p>Implement structured claims, independent checks, scenario labels and baseline comparisons.</p>
-</article>
-<article>
-<small>Phase 4</small>
-<h3>Robustness and human evaluation</h3>
-<p>Extend controlled experiments and design an ethics-reviewed study if feasible.</p>
-</article>
-</div>
-<div class="callout">
-<b>Current status: preliminary research concept (v0.1)</b>
+<div class="road"><article><small>2027 · Study I</small><h3>Systematic mapping</h3><p>Research gaps, failure taxonomy and measurement model; small pilots first.</p></article><article><small>2028 · Study II</small><h3>Controlled benchmark</h3><p>Validation reliability, source dependence and adversarial evidence.</p></article><article><small>2029 · Study III</small><h3>Analyst study</h3><p>Human reliance, false assurance and decision quality.</p></article><article><small>2030 · Study IV</small><h3>Framework</h3><p>Lightweight reference implementation and evaluation on unseen cases.</p></article></div><p><b>2031:</b> Dissertation synthesis and defence. Infrastructure and software selection follow research requirements.</p><div class="callout">
+<b>Current status: preliminary research concept (v0.2)</b>
 <p>This is a discussion document, not an approved research plan, deployed system, validated architecture or claim of established scientific novelty. Hosting, funding, access, model selection and software versions remain open.</p>
 </div>
 </section>
 </main>
 <footer>
-<span>TRUFAIR · Matti Saarelma · Doctoral Research Concept · 19 December 2026</span>
+<span>TRUFAIR · Matti Saarelma · Doctoral Research Concept · 20 December 2026</span>
 <a href="https://github.com/Calderone001/trufair">GitHub repository</a>
 </footer>
 </body>
